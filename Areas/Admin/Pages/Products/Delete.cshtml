@@ -1,0 +1,16 @@
+@page
+@model Web_shoe.Areas.Admin.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<h1>Delete Product</h1>
+
+<div>
+    <h4>@Model.Product.Title</h4>
+    <p>@Model.Product.Description</p>
+    <form method="post">
+        <button class="btn btn-danger">Delete</button>
+        <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

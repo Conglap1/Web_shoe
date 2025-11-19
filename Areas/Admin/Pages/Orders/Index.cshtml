@@ -1,0 +1,31 @@
+@page
+@model Web_shoe.Areas.Admin.Pages.Orders.IndexModel
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h1>Orders</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model.Orders)
+        {
+            <tr>
+                <td>@o.Id</td>
+                <td>@o.ApplicationUserId</td>
+                <td>@o.OrderDate</td>
+                <td>@o.Total.ToString("C")</td>
+                <td><a class="btn btn-sm btn-primary" asp-area="Admin" asp-page="Details" asp-route-id="@o.Id">Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

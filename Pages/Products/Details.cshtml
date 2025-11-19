@@ -1,0 +1,25 @@
+@page "{id:int}"
+@model Web_shoe.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = Model.Product.Title;
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <img class="img-fluid" src="@(Model.Product.Images?.FirstOrDefault(i=>i.IsMain)?.Url ?? "/images/placeholder.png")" alt="@Model.Product.Title" />
+    </div>
+    <div class="col-md-6">
+        <h1>@Model.Product.Title</h1>
+        <p>@Model.Product.Description</p>
+        <h3>@Model.Product.Price.ToString("C")</h3>
+
+        <form method="post" asp-page-handler="AddToCart">
+            <input type="hidden" name="id" value="@Model.Product.Id" />
+            <div class="form-group">
+                <label>Quantity</label>
+                <input class="form-control" type="number" name="qty" value="1" min="1" />
+            </div>
+            <button class="btn btn-primary mt-2" type="submit">Add to cart</button>
+        </form>
+    </div>
+</div>

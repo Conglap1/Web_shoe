@@ -1,0 +1,32 @@
+@page
+@model Web_shoe.Pages.Checkout.IndexModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1>Checkout</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Address Line 1</label>
+        <input name="shippingLine1" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>City</label>
+        <input name="shippingCity" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Postal Code</label>
+        <input name="shippingPostalCode" class="form-control" required />
+    </div>
+
+    <h3>Items</h3>
+    <ul>
+        @foreach (var it in Model.Items)
+        {
+            <li>@it.Product.Title x @it.Quantity - @it.Product.Price.ToString("C") each</li>
+        }
+    </ul>
+
+    <button class="btn btn-primary">Place order</button>
+</form>

@@ -1,0 +1,19 @@
+@page
+@model Web_shoe.Areas.Admin.Pages.Orders.DetailsModel
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h1>Order @Model.Order.Id</h1>
+
+<p>User: @Model.Order.ApplicationUserId</p>
+<p>Date: @Model.Order.OrderDate</p>
+<p>Total: @Model.Order.Total.ToString("C")</p>
+
+<h3>Items</h3>
+<ul>
+    @foreach (var i in Model.Order.Items)
+    {
+        <li>@i.Product.Title x @i.Quantity - @i.UnitPrice.ToString("C") each</li>
+    }
+</ul>

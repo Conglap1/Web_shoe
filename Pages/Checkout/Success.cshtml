@@ -1,0 +1,14 @@
+@page
+@model Web_shoe.Pages.Checkout.SuccessModel
+@{
+    ViewData["Title"] = "Order Success";
+}
+
+<h1>Thank you! Your order (ID: @Model.Order.Id) has been placed.</h1>
+
+<ul>
+    @foreach (var i in Model.Order.Items)
+    {
+        <li>@i.Product.Title x @i.Quantity - @i.UnitPrice.ToString("C") each</li>
+    }
+</ul>
